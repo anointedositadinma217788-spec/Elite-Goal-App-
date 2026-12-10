@@ -9,8 +9,9 @@
 - [x] Upload GitHub Actions configuration (739215a)
 - [x] Verify GitHub Actions triggers builds
 - [x] Resolve obsolete SDK package error (827b312); build #2 passed SDK and Gradle setup
-- [ ] Compile APK and verify signature
-- [ ] Download and install APK
+- [x] Compile APK and verify signature (build #2)
+- [x] Retrieve APK artifact (build #2)
+- [ ] Install and test APK on phone
 - [ ] Test goal creation, editing, deletion and completion
 - [ ] Test three-day limit, midnight refresh and rollover
 - [ ] Test offline persistence and history
