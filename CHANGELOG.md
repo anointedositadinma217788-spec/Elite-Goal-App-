@@ -13,3 +13,9 @@
 - Build #2 fix: commit 827b312 uses Ubuntu 24.04 runner's preinstalled SDK, installing required packages only if missing. APK result pending.
 
 - Build #2 (48610941052) succeeded; debug APK compiled, signature verified, artifact uploaded and retrieved. Device testing pending.
+
+## 1.1.0 (versionCode 2) — visual refinement
+- User confirmed first APK works on phone.
+- Barlow Condensed SemiBold headings, Oswald Medium titles, Inter body, Lora Italic accents; bundled OFL notices.
+- Darker background, amber accents, subtle borders, elevated surfaces, improved spacing, updated date cards and completed goal treatment.
+- Goal logic, storage and reminder engine unchanged. Build and device testing pending.

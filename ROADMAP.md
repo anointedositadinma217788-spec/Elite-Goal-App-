@@ -19,3 +19,9 @@
 - [ ] Fix bugs, optimize and release stable 1.0
 
 No Codex. Native Android, black/amber/white, no server.
+
+## Version 1.1 — visual refinement
+- [x] User confirmed v1.0 runs on Android.
+- [x] Implement condensed typography, softer contrast, spacing and card elevation.
+- [ ] Verify v1.1 APK compilation and signing.
+- [ ] Test v1.1 UI and upgrade compatibility on phone.
