@@ -21,3 +21,8 @@
 - Goal logic, storage and reminder engine unchanged. Build and device testing pending.
 
 - Build #3 (48619547897) succeeded; APK signature verified and artifact 16439063804 retrieved. Phone testing and upgrade compatibility pending.
+
+## 1.1.1 (versionCode 3) — reminder hotfix
+- User reported no notifications. Android 14 exact alarm permission defaults to denied; app previously did not guide users to grant it when saving a timed goal. Blocked channels could be recorded as delivered. Corrected permission workflow and channel validation; add explicit sound/vibration on initial channel creation, preserve existing user channel preferences.
+- Recover overdue same-day reminders while app is open/resumed, without marking blocked notifications delivered. Add immediate notification and 60-second alarm tests and optional daily planning reminder (off by default). Native local notifications, no API key or backend.
+- Actual device failure cause not independently reproduced; OEM battery controls, DND and force-stop remain possible. APK build and device delivery tests pending. Signing continuity still not configured.

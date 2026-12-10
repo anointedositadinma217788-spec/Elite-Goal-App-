@@ -26,3 +26,11 @@ No Codex. Native Android, black/amber/white, no server.
 - [x] Verify v1.1 APK compilation and signing (build #3, 48619547897).
 - [x] Retrieve v1.1 APK artifact.
 - [ ] Test v1.1 UI and upgrade compatibility on phone.
+
+## Version 1.1.1 — reminder reliability
+- [x] User reported missing notifications.
+- [x] Audit permission, alarm scheduling, notification channel and delivery bookkeeping.
+- [x] Add permission guidance, channel diagnostics, immediate and one-minute alarm tests, overdue recovery, optional daily check-in.
+- [ ] Verify APK compile and signing.
+- [ ] Test notifications on actual Android phone with screen locked, including snooze and reboot.
+- [ ] Configure stable private signing; earlier debug keys differ, do not uninstall with unbacked goals.
