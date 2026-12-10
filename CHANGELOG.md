@@ -19,3 +19,5 @@
 - Barlow Condensed SemiBold headings, Oswald Medium titles, Inter body, Lora Italic accents; bundled OFL notices.
 - Darker background, amber accents, subtle borders, elevated surfaces, improved spacing, updated date cards and completed goal treatment.
 - Goal logic, storage and reminder engine unchanged. Build and device testing pending.
+
+- Build #3 (48619547897) succeeded; APK signature verified and artifact 16439063804 retrieved. Phone testing and upgrade compatibility pending.
