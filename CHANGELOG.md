@@ -8,3 +8,6 @@
 - Source pushed to main: 7e65f77.
 - APK build workflow uploaded: 739215a.
 - GitHub Actions run not confirmed at initial check; manual dispatch may be necessary.
+
+- Build #1 (48610413589) failed before compilation: setup-android v3 requested the obsolete SDK package `tools`.
+- Build #2 fix: commit 827b312 uses Ubuntu 24.04 runner's preinstalled SDK, installing required packages only if missing. APK result pending.
