@@ -7,7 +7,8 @@
 - [x] Verify repository write access with initial commit
 - [x] Verify complete source push (7e65f77)
 - [x] Upload GitHub Actions configuration (739215a)
-- [ ] Verify GitHub Actions run
+- [x] Verify GitHub Actions triggers builds
+- [x] Resolve obsolete SDK package error (827b312); build #2 passed SDK and Gradle setup
 - [ ] Compile APK and verify signature
 - [ ] Download and install APK
 - [ ] Test goal creation, editing, deletion and completion
