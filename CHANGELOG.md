@@ -11,3 +11,5 @@
 
 - Build #1 (48610413589) failed before compilation: setup-android v3 requested the obsolete SDK package `tools`.
 - Build #2 fix: commit 827b312 uses Ubuntu 24.04 runner's preinstalled SDK, installing required packages only if missing. APK result pending.
+
+- Build #2 (48610941052) succeeded; debug APK compiled, signature verified, artifact uploaded and retrieved. Device testing pending.
