@@ -7,11 +7,11 @@ import java.util.*;
 
 final class GoalStore {
     static final class Goal {
-        int id; String title; LocalDate date; boolean done, resolved; String time; long snooze; long delivered;
+        int id; String title; LocalDate date; boolean done, resolved; String time; long snooze; long delivered; long acknowledged; int mode=0;
         Goal(int id,String title,LocalDate date,String time){ this.id=id;this.title=title;this.date=date;this.time=time; }
         long due(){ if(snooze>0)return snooze; if(time==null||time.isEmpty())return 0; return date.atTime(LocalTime.parse(time)).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(); }
-        JSONObject json() throws JSONException {return new JSONObject().put("id",id).put("title",title).put("date",date.toString()).put("done",done).put("resolved",resolved).put("time",time==null?"":time).put("snooze",snooze).put("delivered",delivered);}
-        static Goal read(JSONObject o)throws JSONException{Goal g=new Goal(o.getInt("id"),o.getString("title"),LocalDate.parse(o.getString("date")),o.optString("time",""));g.done=o.optBoolean("done");g.resolved=o.optBoolean("resolved");g.snooze=o.optLong("snooze");g.delivered=o.optLong("delivered");return g;}
+        JSONObject json() throws JSONException {return new JSONObject().put("id",id).put("title",title).put("date",date.toString()).put("done",done).put("resolved",resolved).put("time",time==null?"":time).put("snooze",snooze).put("delivered",delivered).put("acknowledged",acknowledged).put("mode",mode);}
+        static Goal read(JSONObject o)throws JSONException{Goal g=new Goal(o.getInt("id"),o.getString("title"),LocalDate.parse(o.getString("date")),o.optString("time",""));g.done=o.optBoolean("done");g.resolved=o.optBoolean("resolved");g.snooze=o.optLong("snooze");g.delivered=o.optLong("delivered");g.acknowledged=o.optLong("acknowledged");g.mode=Math.max(0,Math.min(2,o.optInt("mode",0)));return g;}
     }
     static android.content.SharedPreferences prefs(Context c){return c.getSharedPreferences("goal",Context.MODE_PRIVATE);}
     static List<Goal> load(Context c){List<Goal> list=new ArrayList<>();try{JSONArray a=new JSONArray(prefs(c).getString("goals","[]"));for(int i=0;i<a.length();i++)list.add(Goal.read(a.getJSONObject(i)));}catch(Exception e){android.util.Log.e("GOAL","Read goals",e);}return list;}

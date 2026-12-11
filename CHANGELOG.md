@@ -28,3 +28,8 @@
 - Actual device failure cause not independently reproduced; OEM battery controls, DND and force-stop remain possible. APK build and device delivery tests pending. Signing continuity still not configured.
 
 - Build #4 (48665192687) succeeded: APK compiled and signature verified in CI. Artifact 16465380259 downloaded and APK extracted; ZIP integrity and manifest/DEX presence checked. Actual notification delivery and signing continuity remain unverified on device.
+
+## 1.2.0 (versionCode 4) — Attention Engine
+- Stronger default Normal alert: goal title first, original four-second tone, patterned vibration and high-importance channel, with migration of lowered/muted legacy channel behavior. Android retains final control over banners, sound and volume.
+- Opt-in per-goal Focus and Elite. Initial OS notification, then single-player foreground audio bursts around 5s, 60s and 180s; Elite adds a final burst near 285s, with hard 300s session cap. Focus bursts up to 10s, Elite up to 15s. No forced full-screen UI or DND/volume bypass. Concurrent extra bursts skipped, not stacked. Initial OS channel sounds remain platform-controlled. If foreground playback is denied, initial notification still works.
+- Start now, Achieved, snooze, swipe dismissal and Stop all terminate repeats; Start does not mark complete. Mode choice saved offline; existing goals default Normal. Added per-mode settings and tests. Original v1.1.1 confirmed working by user; new build/device tests pending. Permanent signing unresolved.

@@ -35,3 +35,11 @@ No Codex. Native Android, black/amber/white, no server.
 - [x] Retrieve v1.1.1 APK artifact and extract APK (16465380259).
 - [ ] Test notifications on actual Android phone with screen locked, including snooze and reboot.
 - [ ] Configure stable private signing; earlier debug keys differ, do not uninstall with unbacked goals.
+
+## Version 1.2.0 — Attention Engine
+- [x] User confirmed v1.1.1 reminder delivery works on phone; normal notification was not noticeable while busy.
+- [x] Implement prominent default alert, original 4-second tone, stronger vibration, per-goal Normal/Focus/Elite channels and mode migration.
+- [x] Implement bounded single-player repeat sessions, acknowledgment, snooze, swipe dismissal, stop-all control, diagnostics and mode tests.
+- [ ] Compile and verify APK in CI.
+- [ ] On-device tests: heads-up while scrolling/video, sound/vibration, locked-screen alerts, DND/mute, stop/snooze, simultaneous alarms, reboot and OEM battery settings.
+- [ ] Stable signing and optional cloud backup remain separate work.
