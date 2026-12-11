@@ -31,6 +31,7 @@ No Codex. Native Android, black/amber/white, no server.
 - [x] User reported missing notifications.
 - [x] Audit permission, alarm scheduling, notification channel and delivery bookkeeping.
 - [x] Add permission guidance, channel diagnostics, immediate and one-minute alarm tests, overdue recovery, optional daily check-in.
-- [ ] Verify APK compile and signing.
+- [x] Verify APK compile and signing (build #4, 48665192687).
+- [x] Retrieve v1.1.1 APK artifact and extract APK (16465380259).
 - [ ] Test notifications on actual Android phone with screen locked, including snooze and reboot.
 - [ ] Configure stable private signing; earlier debug keys differ, do not uninstall with unbacked goals.
