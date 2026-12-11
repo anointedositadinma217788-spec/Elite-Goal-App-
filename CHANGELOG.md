@@ -26,3 +26,5 @@
 - User reported no notifications. Android 14 exact alarm permission defaults to denied; app previously did not guide users to grant it when saving a timed goal. Blocked channels could be recorded as delivered. Corrected permission workflow and channel validation; add explicit sound/vibration on initial channel creation, preserve existing user channel preferences.
 - Recover overdue same-day reminders while app is open/resumed, without marking blocked notifications delivered. Add immediate notification and 60-second alarm tests and optional daily planning reminder (off by default). Native local notifications, no API key or backend.
 - Actual device failure cause not independently reproduced; OEM battery controls, DND and force-stop remain possible. APK build and device delivery tests pending. Signing continuity still not configured.
+
+- Build #4 (48665192687) succeeded: APK compiled and signature verified in CI. Artifact 16465380259 downloaded and APK extracted; ZIP integrity and manifest/DEX presence checked. Actual notification delivery and signing continuity remain unverified on device.
