@@ -40,6 +40,7 @@ No Codex. Native Android, black/amber/white, no server.
 - [x] User confirmed v1.1.1 reminder delivery works on phone; normal notification was not noticeable while busy.
 - [x] Implement prominent default alert, original 4-second tone, stronger vibration, per-goal Normal/Focus/Elite channels and mode migration.
 - [x] Implement bounded single-player repeat sessions, acknowledgment, snooze, swipe dismissal, stop-all control, diagnostics and mode tests.
-- [ ] Compile and verify APK in CI.
+- [x] Compile and verify APK in CI (build #5, 48731911889).
+- [x] Retrieve APK artifact 16494639119; verify archive SHA-256 and extract APK.
 - [ ] On-device tests: heads-up while scrolling/video, sound/vibration, locked-screen alerts, DND/mute, stop/snooze, simultaneous alarms, reboot and OEM battery settings.
 - [ ] Stable signing and optional cloud backup remain separate work.
