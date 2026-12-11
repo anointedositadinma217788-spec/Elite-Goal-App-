@@ -44,3 +44,12 @@ No Codex. Native Android, black/amber/white, no server.
 - [x] Retrieve APK artifact 16494639119; verify archive SHA-256 and extract APK.
 - [ ] On-device tests: heads-up while scrolling/video, sound/vibration, locked-screen alerts, DND/mute, stop/snooze, simultaneous alarms, reboot and OEM battery settings.
 - [ ] Stable signing and optional cloud backup remain separate work.
+
+## Version 1.3.0 — Countdown Engine
+- [x] Plan approved: 60, 30, 10, 5 and 2 minute prep alerts plus final reminder.
+- [x] Implement per-goal default-on checkboxes, saved stage mask, next-stage scheduling, late alert coalescing and live system chronometer.
+- [x] Integrate recovery on app resume, boot and time changes; cancel prep on completion, deletion, snooze or reschedule. Viewing prep does not acknowledge final alarm.
+- [x] Add pure Java countdown math regression tests to CI.
+- [ ] Verify build and tests, retrieve APK.
+- [ ] Device tests: five alert timings, deep sleep/Doze, reboot catch-up, simultaneous goals, edit and completion, notifications while scrolling, and final Attention modes.
+- [ ] Persistent signing still pending.

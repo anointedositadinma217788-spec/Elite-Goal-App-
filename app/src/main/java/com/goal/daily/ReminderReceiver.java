@@ -5,6 +5,7 @@ import java.util.*;
 public class ReminderReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context c,Intent i){
         String a=i.getAction();int id=i.getIntExtra("id",-1);long due=i.getLongExtra("due",0);
+        if(Countdown.FIRE.equals(a)){Countdown.recover(c,id);return;}
         if(Reminders.TEST.equals(a)){Reminders.testNow(c);return;}
         if(Reminders.DAILY.equals(a)){Reminders.dailyFire(c);return;}
         if(Reminders.STOP.equals(a)){AttentionService.cancelAll();return;}

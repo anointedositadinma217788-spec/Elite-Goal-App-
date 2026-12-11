@@ -41,7 +41,7 @@ final class Reminders {
     static PendingIntent alarm(Context c,int id){return action(c,id,FIRE,0);}
     static PendingIntent action(Context c,int id,String a,long due){return PendingIntent.getBroadcast(c,id,new Intent(c,ReminderReceiver.class).setAction(a).putExtra("id",id).putExtra("due",due),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);}
     static PendingIntent open(Context c,int id,long due){return PendingIntent.getActivity(c,id,new Intent(c,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra("goalId",id).putExtra("due",due),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);}
-    static void cancel(Context c,int id){c.getSystemService(AlarmManager.class).cancel(alarm(c,id));c.getSystemService(NotificationManager.class).cancel(id);AttentionService.cancel(id);}
+    static void cancel(Context c,int id){Countdown.cancel(c,id);c.getSystemService(AlarmManager.class).cancel(alarm(c,id));c.getSystemService(NotificationManager.class).cancel(id);AttentionService.cancel(id);}
     static void acknowledge(Context c,int id,long due){
         if(id<0){cancel(c,id);return;}
         List<GoalStore.Goal> list=GoalStore.load(c);GoalStore.Goal g=GoalStore.find(list,id);
@@ -62,12 +62,13 @@ final class Reminders {
         catch(RuntimeException e){android.util.Log.e("GOAL","Cannot schedule reminder",e);return false;}
     }
     static boolean pending(Context c,GoalStore.Goal g){return GoalStore.enabled(c)&&!g.done&&!g.resolved&&GoalStore.validDay(g.date)&&g.due()>0&&g.delivered!=g.due()&&g.acknowledged!=g.due();}
-    static void schedule(Context c,GoalStore.Goal g){AlarmManager m=c.getSystemService(AlarmManager.class);m.cancel(alarm(c,g.id));if(pending(c,g))setAlarm(c,Math.max(g.due(),System.currentTimeMillis()+500),alarm(c,g.id));}
+    static void schedule(Context c,GoalStore.Goal g){AlarmManager m=c.getSystemService(AlarmManager.class);m.cancel(alarm(c,g.id));if(pending(c,g))setAlarm(c,Math.max(g.due(),System.currentTimeMillis()+500),alarm(c,g.id));Countdown.schedule(c,g);}
     static void deliverOverdue(Context c){
         if(!appNotificationsAllowed(c)||!GoalStore.enabled(c))return;
         List<GoalStore.Goal> goals=GoalStore.load(c);boolean changed=false;long now=System.currentTimeMillis();
         for(GoalStore.Goal g:goals){if(pending(c,g)&&g.due()<=now&&notify(c,g)){g.delivered=g.due();changed=true;c.getSystemService(AlarmManager.class).cancel(alarm(c,g.id));}}
         if(changed)GoalStore.save(c,goals);
+        Countdown.recover(c,0);
     }
     static void rebuild(Context c){channel(c);if(!GoalStore.enabled(c))AttentionService.cancelAll();deliverOverdue(c);for(GoalStore.Goal g:GoalStore.load(c)){if(g.done||g.resolved||g.date.isBefore(LocalDate.now())||!GoalStore.enabled(c))cancel(c,g.id);else schedule(c,g);}scheduleDaily(c);}
     static Notification.Builder base(Context c,int id,int m,long due,String title,String message){
@@ -75,8 +76,8 @@ final class Reminders {
     }
     static boolean post(Context c,int id,int m,Notification n){if(!notificationAllowed(c,m))return false;try{c.getSystemService(NotificationManager.class).notify(id,n);return true;}catch(RuntimeException e){android.util.Log.e("GOAL","Notification failed",e);return false;}}
     static boolean notify(Context c,GoalStore.Goal g){
-        int m=mode(g.mode);long due=g.due();String time=Instant.ofEpochMilli(due).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("h:mm a",Locale.ENGLISH));
-        String body="It's time to focus. Scheduled for "+time+" · "+modeName(m);
+        Countdown.cancel(c,g.id);int m=mode(g.mode);long due=g.due();String time=Instant.ofEpochMilli(due).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("h:mm a",Locale.ENGLISH));
+        long late=Math.max(0,(System.currentTimeMillis()-due)/60000L);String body=(late>=1?"Your goal was due "+late+" min ago. ":"It’s time to focus. ")+"Scheduled for "+time+" · "+modeName(m);
         Notification n=base(c,g.id,m,due,"GOAL DUE: "+g.title,body).addAction(new Notification.Action.Builder(null,"Start now",open(c,g.id,due)).build()).addAction(new Notification.Action.Builder(null,"Snooze 15m",action(c,g.id,SNOOZE,due)).build()).addAction(new Notification.Action.Builder(null,"Achieved",action(c,g.id,DONE,due)).build()).build();
         if(!post(c,g.id,m,n))return false;if(m>0)AttentionService.begin(c,g.id,due,m);return true;
     }

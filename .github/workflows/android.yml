@@ -30,6 +30,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Test countdown scheduling math
+        shell: bash
+        run: |
+          mkdir -p /tmp/goal-countdown-tests
+          javac -d /tmp/goal-countdown-tests app/src/main/java/com/goal/daily/CountdownPlan.java tests/CountdownPlanTest.java
+          java -cp /tmp/goal-countdown-tests com.goal.daily.CountdownPlanTest
       - run: gradle --no-daemon :app:assembleDebug
       - name: Verify APK signature
         run: "$ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose app/build/outputs/apk/debug/app-debug.apk"

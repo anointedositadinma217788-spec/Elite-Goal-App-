@@ -35,3 +35,8 @@
 - Start now, Achieved, snooze, swipe dismissal and Stop all terminate repeats; Start does not mark complete. Mode choice saved offline; existing goals default Normal. Added per-mode settings and tests. Original v1.1.1 confirmed working by user; new build/device tests pending. Permanent signing unresolved.
 
 - Build #5 (48731911889) succeeded. CI APK signature verification passed; artifact 16494639119 retrieved, SHA-256 matches GitHub digest, archive integrity checked, APK contains manifest, DEX and bundled attention tone. APK size 904065 bytes. Physical-device testing and stable signing remain pending.
+
+## 1.3.0 (versionCode 5) — Countdown Engine
+- Added 60/30/10/5/2-minute preparation alerts, all selected by default per timed goal, with distinct actual-time messages and system countdown chronometer where Android displays it. Preparation uses the Normal channel; final alarm retains selected intensity.
+- Persisted enabled and handled stages by due time. Newly saved/rescheduled goals skip already elapsed stages; migrated existing future goals begin with remaining stages. Recovery collapses overdue unseen stages into one current alert, never emits preparation alerts after due time. Final message reports minutes late when applicable. Snooze schedules only final reminder. Prep notification opens the goal day without acknowledging the final alarm.
+- Cancelled prep alarms and notification on goal completion/deletion/reschedule or final alarm; one next-stage alarm per goal; Android Doze and OEM restrictions still limit short interval guarantees. No cloud service or full-screen interruption. CI math tests added; device timing and persistent signing unverified.
